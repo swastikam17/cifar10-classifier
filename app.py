@@ -208,6 +208,12 @@ def model_info():
         "total_params": model.count_params(),
     })
 
+from flask import send_from_directory
+
+@app.route("/app")
+def frontend():
+    return send_from_directory(".", "index.html")
+
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 if __name__ == "__main__":
